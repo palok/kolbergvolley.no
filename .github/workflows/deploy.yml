@@ -14,7 +14,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: true
           fetch-depth: 0
 
       # 2. Installer Hugo
@@ -22,32 +21,16 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
-          extended: true
+          extended: false
 
-      - name: Install Dart Sass
-        env:
-          DART_SASS_VERSION: '1.108.2'
-        run: |
-          archive="dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          curl --fail --silent --show-error --location \
-               --output "${RUNNER_TEMP}/${archive}" \
-               "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/${archive}"
-          tar -xzf "${RUNNER_TEMP}/${archive}" -C "${RUNNER_TEMP}"
-          echo "${RUNNER_TEMP}/dart-sass" >> "${GITHUB_PATH}"
-
-      # 3. Rygg opp i cache og gamle filer
-      - name: Clean Hugo resources
-        run: rm -rf resources/ public/
-
-      # 4. Bugg hugo site
+      # 3. Bygg Hugo site
       - name: Build (prod)
         run: |
           hugo --minify \
                --environment production \
-               --baseURL "https://kolbergvolley.no/" \
-               --logLevel debug
+               --baseURL "https://kolbergvolley.no/"
 
-      # 5. Deploy til server (samme som du brukte før)
+      # 4. Deploy til server
       - name: Deploy via SSH
         uses: easingthemes/ssh-deploy@v2.2.11
         env:

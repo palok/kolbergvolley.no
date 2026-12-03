@@ -1,26 +1,16 @@
 baseURL = 'https://kolbergvolley.no/'
-canonifyURLs = true
 languageCode = "nb-no"
 title = "Kolberg Volleyballklubb"
-theme = "ananke"
 enableEmoji = true
-pluralizelisttitles = false
-
-[markup.goldmark.parser.attribute]
-block = true
-title = true
-
-[markup.goldmark.renderer]
-unsafe = true
 
 [params]
-  # Disable showing recent posts on home page
-  mainSections = []
-  site_logo = "images/logo-100x100.png"
-  background_color_class = "bg-kolberg-green"
-  custom_css = ["custom.css"]
-  # facebook = "https://www.facebook.com/volleyballklubben"
-  # instagram = "https://www.instagram.com/volleyballklubben"
+  description = "Kolberg Volleyballklubb i Fredrikstad"
+  site_logo = "/images/logo-100x100.png"
+  facebook = "https://www.facebook.com/FredrikstadKolbergVolleyballKlubb/?locale=nb_NO"
+  instagram = "https://www.instagram.com/kolbergvolleyball/"
+
+[markup.goldmark.renderer]
+  unsafe = true
 
 [menu]
   [[menu.main]]
@@ -48,13 +38,3 @@ unsafe = true
     name = "Verktøy"
     url = "/verktoy/rotasjoner/"
     weight = 50
-
-[params.ananke.social.follow]
-new_window_icon = true
-networks = ["facebook", "instagram"]
-
-[params.ananke.social.networks.facebook]
-profile = "https://www.facebook.com/FredrikstadKolbergVolleyballKlubb/?locale=nb_NO"
-
-[params.ananke.social.networks.instagram]
-profile = "https://www.instagram.com/kolbergvolleyball/"
