@@ -1,0 +1,44 @@
+{{ define "main" }}
+<div class="hero-banner" style="background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('{{ .Params.featured_image | default "/images/kolberg-forside.jpg" }}');">
+  <div class="hero-banner__content">
+    <h1 class="hero-banner__title">{{ site.Title }}</h1>
+    <p class="hero-banner__subtitle">{{ .Title }}</p>
+  </div>
+</div>
+
+<div class="content-container home-container">
+  <div class="home-intro">
+    {{ .Content }}
+  </div>
+
+  <section class="quick-links">
+    <h2>Utforsk klubben</h2>
+    <div class="quick-links__grid">
+      <a href="/informasjon/lagene/" class="card-link">
+        <div class="card-link__title">🏐 Lagene</div>
+        <p>Se alle våre lag fra U13 til senior</p>
+      </a>
+      <a href="/informasjon/treningstider/" class="card-link">
+        <div class="card-link__title">⏰ Treningstider</div>
+        <p>Oversikt over treningstider i Kongstenhallen</p>
+      </a>
+      <a href="/informasjon/hvordan-bli-medlem/" class="card-link">
+        <div class="card-link__title">📝 Bli medlem</div>
+        <p>Innmeldingsskjema og priser</p>
+      </a>
+      <a href="/informasjon/kontakt/" class="card-link">
+        <div class="card-link__title">📬 Kontakt oss</div>
+        <p>Kontaktinformasjon for styret og trenere</p>
+      </a>
+      <a href="/informasjon/hjemmebane/" class="card-link">
+        <div class="card-link__title">📍 Hjemmebane</div>
+        <p>Finn fram til Kongstenhallen</p>
+      </a>
+      <a href="/verktoy/rotasjoner/" class="card-link card-link--tool">
+        <div class="card-link__title">📐 Rotasjonsplanlegger</div>
+        <p>Interaktivt verktøy for 4-2, 6-2 og 5-1 systemer</p>
+      </a>
+    </div>
+  </section>
+</div>
+{{ end }}

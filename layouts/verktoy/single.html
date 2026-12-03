@@ -1,12 +1,4 @@
-{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
-
-{{ define "header" }}
-<header>
-  <div class="{{ .Site.Params.background_color_class | compare.Default "bg-black" }}">
-    {{ partials.Include "site-navigation.html" . }}
-  </div>
-</header>
-{{ end }}
+{{ define "title" }}{{ .Title }} | {{ site.Title }}{{ end }}
 
 {{ define "head" }}
 <style>
@@ -15,5 +7,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{ partial "verktoy/rotasjoner-body" . }}
+<div class="content-container">
+  {{ partial "verktoy/rotasjoner-body" . }}
+</div>
 {{ end }}

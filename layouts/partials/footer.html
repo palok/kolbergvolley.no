@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="site-footer__container">
+    <div class="site-footer__content">
+      <div class="site-footer__info">
+        <h3>{{ site.Title }}</h3>
+        <p>Hjemmebane: <a href="/informasjon/hjemmebane/">Kongstenhallen</a>, Fredrikstad</p>
+        <p>E-post: <a href="mailto:kolberg.vbk@gmail.com">kolberg.vbk@gmail.com</a></p>
+      </div>
+      <div class="site-footer__links">
+        <h4>Snarveier</h4>
+        <ul>
+          {{ range site.Menus.main }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+          <li><a href="/informasjon/grasrot/">Grasrotandelen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; {{ now.Format "2006" }} {{ site.Title }}. Alle rettigheter reservert.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation toggle
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('siteNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function() {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('is-open');
+      });
+    }
+  });
+</script>
