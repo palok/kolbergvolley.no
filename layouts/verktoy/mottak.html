@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#06150b">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <meta name="description" content="Live courtside registrering og analyse av servemottak for Kolberg Volleyballklubb">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ .Title }} | {{ site.Title }}">
+  <meta property="og:description" content="Live courtside registrering og analyse av servemottak for Kolberg Volleyballklubb">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ site.BaseURL }}images/kolberg-forside.jpg">
+  <meta property="og:locale" content="nb_NO">
+
+  <style>
+    :root {
+      --k-darkest: #06150b;
+      --k-bg: #0a1f11;
+      --k-surface: #102d1a;
+      --k-card: #153b23;
+      --k-active: #1d4e2f;
+      --k-border: #235d39;
+      --k-border-subtle: rgba(134, 239, 172, 0.2);
+      --k-accent: #86efac;
+      --k-accent-dim: rgba(134, 239, 172, 0.12);
+      --k-accent-text: #052e16;
+      --k-brand: #048918;
+
+      --text-main: #f0fdf4;
+      --text-muted: #86efac;
+      --text-faint: #4ade80;
+
+      --color-blue: #38bdf8;
+      --color-teal: #2dd4bf;
+      --color-amber: #facc15;
+      --color-red: #f87171;
+      --color-green: #4ade80;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--k-darkest);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: contain;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--k-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Brand Header */
+    .brand-header {
+      padding: 12px 14px;
+      background-color: var(--k-darkest);
+      border-bottom: 1px solid var(--k-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-header.hidden {
+      display: none !important;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .brand-title-group .brand-sub {
+      font-size: 0.72rem;
+      color: var(--k-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .header-nav-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .header-nav-btn {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      color: var(--k-accent);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .header-nav-btn:hover {
+      background: var(--k-card);
+      color: #ffffff;
+    }
+
+    /* Storage Alert */
+    .storage-alert {
+      background: #7f1d1d;
+      color: #fee2e2;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-bottom: 2px solid #ef4444;
+      display: none;
+    }
+    .storage-alert.visible {
+      display: block;
+    }
+
+    /* Views */
+    .view-container {
+      flex: 1;
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Headings */
+    h2, h3, h4 {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.05rem; }
+
+    /* Cards */
+    .card {
+      background-color: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--k-accent);
+    }
+
+    .card-title h3 {
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--k-accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--k-darkest);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--k-accent);
+      box-shadow: 0 0 0 1px var(--k-accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn-primary {
+      background-color: var(--k-brand);
+      color: #ffffff;
+      width: 100%;
+    }
+    .btn-primary:hover { background-color: #036812; }
+    .btn-secondary {
+      background-color: var(--k-card);
+      border: 1px solid var(--k-border);
+      color: #ffffff;
+    }
+    .btn-secondary:hover { background-color: var(--k-active); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--k-border);
+      color: var(--k-accent);
+    }
+    .btn-outline:hover { background: var(--k-accent-dim); }
+    .btn-danger {
+      background-color: #991b1b;
+      color: #fee2e2;
+    }
+    .btn-danger:hover { background-color: #b91c1c; }
+
+    /* Match list */
+    .matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-item {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .match-item:hover { background: var(--k-card); }
+    .match-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+    .match-item-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* Device notice */
+    .device-notice {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* Teams Tabs */
+    .team-select-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .team-tab {
+      padding: 6px 12px;
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-sm);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .team-tab.active {
+      background: var(--k-brand);
+      border-color: var(--k-brand);
+      color: #ffffff;
+    }
+
+    /* Roster list */
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--k-darkest);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .roster-item-num {
+      font-weight: 800;
+      color: var(--k-accent);
+      width: 32px;
+    }
+
+    /* Live Recording Top Bar */
+    .live-recording-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .live-match-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--k-darkest);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--k-border);
+    }
+    .live-set-rec-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .rec-count {
+      font-size: 0.82rem;
+      color: var(--k-accent);
+      background: var(--k-surface);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Progress Steps */
+    .progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .progress-step.active { color: var(--k-accent); }
+    .progress-step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #334155;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+    .progress-step.active .progress-step-num { background: var(--k-brand); }
+    .progress-sep { color: #334155; }
+
+    /* Edit Mode Banner */
+    .edit-mode-banner {
+      background: #854d0e;
+      color: #fef08a;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Step Containers */
+    .step-container { display: none; }
+    .step-container.active { display: block; }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .step-prompt {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Court Diagram */
+    .court-card {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .court-aspect-box {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      background-color: var(--k-darkest);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+      touch-action: none;
+    }
+    .net-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background-color: #ffffff;
+      z-index: 4;
+    }
+    .net-label {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0.6;
+      letter-spacing: 1px;
+      z-index: 4;
+    }
+    .court-canvas-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .court-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .court-reticle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+    .court-reticle.visible { display: block; }
+    .court-reticle-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--k-accent);
+      box-shadow: 0 0 8px rgba(134, 239, 172, 0.8);
+    }
+    .court-reticle-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Heatmap Legend */
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    .legend-bar {
+      width: 100px;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #406797, #487F82, #B09659, #B5564D);
+    }
+
+    /* Receivers Grid */
+    .receivers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .receiver-btn {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .receiver-btn:hover {
+      background: var(--k-card);
+      border-color: var(--k-accent);
+    }
+    .receiver-jersey {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--k-accent);
+      min-width: 34px;
+    }
+    .receiver-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    /* Grade Step */
+    .grade-step-card {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .selected-player-summary {
+      background: var(--k-darkest);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .selected-player-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .selected-jersey-badge {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--k-accent);
+      background: var(--k-card);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .selected-player-text .name {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+    .selected-player-text .loc-info {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* Grade Buttons */
+    .grade-buttons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .grade-btn {
+      background: var(--k-darkest);
+      border: 2px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #ffffff;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .grade-btn:hover {
+      background: var(--k-card);
+      border-color: var(--k-accent);
+    }
+    .grade-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .grade-score-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      min-width: 32px;
+    }
+    .grade-label-group { text-align: left; }
+    .grade-name-short {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .grade-desc-short {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .grade-btn-3 .grade-score-num { color: #86efac; }
+    .grade-btn-2 .grade-score-num { color: #38bdf8; }
+    .grade-btn-1 .grade-score-num { color: #fde047; }
+    .grade-btn-0 .grade-score-num { color: #fca5a5; }
+
+    /* Guide Accordion */
+    .guide-accordion {
+      margin-top: 12px;
+      border-top: 1px solid var(--k-border);
+      padding-top: 8px;
+    }
+    .guide-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--k-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 4px 0;
+      font-family: inherit;
+    }
+    .guide-content {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .guide-content.open { display: block; }
+
+    /* Edit Last Control */
+    .edit-last-control-container { margin-top: 2px; }
+    .edit-last-btn {
+      width: 100%;
+      background: var(--k-surface);
+      border: 1px dashed var(--k-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--k-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .edit-last-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .edit-last-details {
+      color: #94a3b8;
+      font-size: 0.75rem;
+      font-weight: normal;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .scope-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--k-accent);
+    }
+    .scope-select {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    /* Team Stats Banner */
+    .team-stats-banner {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .team-stats-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .team-stats-val {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .team-avg-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--k-accent);
+    }
+    .level-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .level-elite { background: rgba(134, 239, 172, 0.25); color: #86efac; }
+    .level-excellent { background: rgba(56, 189, 248, 0.25); color: #38bdf8; }
+    .level-good { background: rgba(45, 212, 191, 0.25); color: #2dd4bf; }
+    .level-average { background: rgba(250, 204, 21, 0.25); color: #facc15; }
+    .level-below { background: rgba(248, 113, 113, 0.25); color: #f87171; }
+    .level-none { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+
+    /* Leaderboard */
+    .leaderboard-card {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--k-darkest);
+      border-radius: var(--radius-sm);
+    }
+    .lb-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-num {
+      font-weight: 800;
+      color: var(--k-accent);
+      width: 24px;
+    }
+    .lb-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+    .lb-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lb-count {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .lb-avg {
+      font-size: 1.15rem;
+      font-weight: 800;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Set Breakdown Table */
+    .set-breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 6px 0 0;
+    }
+    .set-breakdown-table th,
+    .set-breakdown-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--k-border);
+    }
+    .set-breakdown-table th {
+      color: var(--k-accent);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      background: transparent;
+    }
+    .set-breakdown-table tr:hover td { background: transparent; }
+
+    /* Live Controls Grid */
+    .live-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Summary View */
+    .summary-header-card {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .summary-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .summary-matchup {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .summary-meta-line {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+    .summary-quick-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quick-stat-box {
+      background: var(--k-darkest);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+    .quick-stat-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--k-accent);
+    }
+    .quick-stat-lbl {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    /* Modal Dialog */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--k-surface);
+      border: 1px solid var(--k-border);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 360px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .modal-title {
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .modal-body {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(50px);
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #22c55e;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Storage Warning Banner -->
+    <div id="storageAlert" class="storage-alert" role="alert">
+      <strong>Merk:</strong> Kunne ikke lagre til nettleserens minne. Vennligst hold siden åpen og eksporter til CSV før du forlater siden.
+    </div>
+
+    <!-- Global Brand Header (Hidden during live recording) -->
+    <header id="globalHeader" class="brand-header">
+      <a href="/" class="brand-identity" title="Gå til Kolberg Volley">
+        <img src="/images/logo-100x100.png" alt="Kolberg Logo" class="brand-logo" width="38" height="38">
+        <div class="brand-title-group">
+          <h1>Servemottak · Courtside</h1>
+          <div class="brand-sub">Kolberg Volleyballklubb</div>
+        </div>
+      </a>
+      <div class="header-nav-actions" id="headerNavContainer">
+        <a href="/verktoy/rotasjoner/" class="header-nav-btn" title="Gå til rotasjonsplanlegger">📐 Rotasjoner</a>
+        <a href="/" class="header-nav-btn" title="Gå til kolbergvolley.no">← Hjem</a>
+      </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main id="mainContainer">
+      <!-- 1. HOME VIEW -->
+      <section id="viewHome" class="view-container">
+        <!-- Match Setup Card -->
+        <div class="card">
+          <div class="card-title">
+            <h3>Start ny kamp</h3>
+          </div>
+          <form id="startMatchForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="selectTeam" class="form-label">Vårt lag</label>
+              <select id="selectTeam" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="inputOpponent" class="form-label">Motstander</label>
+              <input type="text" id="inputOpponent" class="form-control" placeholder="f.eks. Askim VBK" autocomplete="off" required>
+            </div>
+            <div id="setupValidationMsg" class="form-group" style="display:none; color:#fca5a5; font-size:0.8rem;"></div>
+            <div class="form-group" style="margin-top:14px;">
+              <button type="button" id="btnStartMatch" class="btn btn-primary">Start kamp (Sett 1)</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <button type="button" id="btnGoToTeams" class="btn btn-secondary btn-block">
+            ⚙ Konfigurer lag &amp; spillere
+          </button>
+        </div>
+
+        <!-- Your Matches Card -->
+        <div class="card" style="margin-top:4px;">
+          <div class="card-title">
+            <h3>Dine kamper</h3>
+            <span id="matchesCountBadge" style="font-size:0.75rem; color:var(--text-faint);">0 kamper</span>
+          </div>
+          <div id="matchesList" class="matches-list"></div>
+        </div>
+
+        <div class="device-notice">
+          Data lagres lokalt i nettleseren på denne enheten · Krever ingen innlogging
+        </div>
+      </section>
+
+      <!-- 2. TEAMS & PLAYERS CONFIG VIEW -->
+      <section id="viewTeams" class="view-container" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <h2>Lag &amp; Spillere</h2>
+          <button type="button" id="btnTeamsBackToHome" class="btn btn-secondary btn-sm">← Tilbake til start</button>
+        </div>
+
+        <!-- Team Selector Tabs -->
+        <div id="teamTabsContainer" class="team-select-tabs"></div>
+
+        <!-- Active Team Editor -->
+        <div class="card" id="teamEditorCard">
+          <div class="card-title">
+            <h3 id="currentTeamTitle">Rediger lag</h3>
+            <button type="button" id="btnDeleteTeam" class="btn btn-danger btn-sm">Slett lag</button>
+          </div>
+
+          <div class="form-group">
+            <label for="inputEditTeamName" class="form-label">Lagnavn</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="inputEditTeamName" class="form-control" autocomplete="off">
+              <button type="button" id="btnSaveTeamName" class="btn btn-secondary btn-sm">Lagre</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <h4 style="font-size:0.92rem; color:var(--k-accent); margin-bottom:8px;">Legg til spiller</h4>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="inputNewPlayerNum" class="form-control" placeholder="Nr (1–99)" min="1" max="999" style="max-width:110px;">
+              <input type="text" id="inputNewPlayerName" class="form-control" placeholder="Spillernavn" autocomplete="off">
+              <button type="button" id="btnAddPlayer" class="btn btn-primary btn-sm" style="width:auto; padding:0 16px;">Legg til</button>
+            </div>
+            <div id="playerValidationMsg" style="display:none; color:#fca5a5; font-size:0.78rem; margin-top:5px;"></div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="form-label" style="margin:0;">Nåværende tropp (<span id="rosterCountNum">0</span>)</span>
+            </div>
+            <div id="rosterListContainer" class="roster-list"></div>
+          </div>
+        </div>
+
+        <!-- Add New Team Card -->
+        <div class="card">
+          <div class="card-title">
+            <h3>Opprett nytt lag</h3>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="inputCreateTeamName" class="form-control" placeholder="Nytt lagnavn" autocomplete="off">
+            <button type="button" id="btnCreateNewTeam" class="btn btn-secondary" style="white-space:nowrap;">Opprett</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LIVE RECORDING VIEW -->
+      <section id="viewMatch" class="view-container" style="display:none;">
+        <!-- Top Live Match Bar -->
+        <div class="live-recording-top">
+          <div class="live-match-bar">
+            <div class="live-set-rec-counter" id="liveSetRecHeader">
+              <span id="liveSetDisplay">Sett 1</span>
+              <span class="rec-count" id="liveRecDisplay">Mottak #1</span>
+            </div>
+            <div class="live-actions-quick">
+              <button type="button" id="btnPauseMatch" class="btn btn-outline btn-sm">Pause / Hjem</button>
+            </div>
+          </div>
+
+          <!-- Progress Indicator: Location / Receiver / Grade -->
+          <div class="progress-bar" id="liveProgressBar" aria-label="Mottaksprosess">
+            <div class="progress-step active" id="progStep1">
+              <span class="progress-step-num">1</span>
+              <span>Posisjon</span>
+            </div>
+            <span class="progress-sep">/</span>
+            <div class="progress-step" id="progStep2">
+              <span class="progress-step-num">2</span>
+              <span>Mottaker</span>
+            </div>
+            <span class="progress-sep">/</span>
+            <div class="progress-step" id="progStep3">
+              <span class="progress-step-num">3</span>
+              <span>Karakter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Mode Banner -->
+        <div id="editModeBanner" class="edit-mode-banner" style="display:none;">
+          <span id="editModeBannerText">Redigerer forrige mottak</span>
+          <button type="button" id="btnCancelEdit" class="btn btn-sm btn-outline" style="color:#fef08a; border-color:#fef08a; padding:2px 8px; min-height:26px;">Avbryt</button>
+        </div>
+
+        <!-- STEP 1: LOCATION INPUT -->
+        <div id="step1Container" class="step-container active">
+          <div class="court-card">
+            <div class="step-header" style="width:100%;">
+              <span class="step-prompt">Trykk på banen der serven landet</span>
+              <span style="font-size:0.75rem; color:var(--text-faint);">Piltaster + Enter</span>
+            </div>
+
+            <!-- Court Diagram Box -->
+            <div id="courtInteractive" class="court-aspect-box" tabindex="0" role="region" aria-label="Volleyballbane servemottak posisjon">
+              <div class="net-bar"></div>
+              <div class="net-label">NETT</div>
+
+              <canvas id="courtCanvas" class="court-canvas-layer" width="350" height="350"></canvas>
+
+              <svg id="courtSvg" class="court-svg-layer" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="#22c55e" stroke-width="1" />
+                <line x1="0" y1="33.33" x2="100" y2="33.33" stroke="#86efac" stroke-width="0.9" stroke-dasharray="2, 1" />
+                <line x1="33.33" y1="0" x2="33.33" y2="100" stroke="#1b4d35" stroke-width="0.4" stroke-dasharray="1, 2" />
+                <line x1="66.66" y1="0" x2="66.66" y2="100" stroke="#1b4d35" stroke-width="0.4" stroke-dasharray="1, 2" />
+
+                <!-- Front-Row Zone Labels: 4, 3, 2 -->
+                <text x="16.66" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">4</text>
+                <text x="50" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">3</text>
+                <text x="83.33" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">2</text>
+
+                <!-- Back-Row Zone Labels: 5, 6, 1 -->
+                <text x="16.66" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">5</text>
+                <text x="50" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">6</text>
+                <text x="83.33" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">1</text>
+
+                <text x="50" y="96" fill="#86efac" font-size="3.5" font-weight="600" text-anchor="middle" opacity="0.7">BAKLINJE</text>
+              </svg>
+
+              <div id="courtReticle" class="court-reticle">
+                <div class="court-reticle-ring"></div>
+                <div class="court-reticle-dot"></div>
+              </div>
+            </div>
+
+            <div class="heatmap-legend">
+              <span>Lav tetthet</span>
+              <div class="legend-bar"></div>
+              <span>Høy tetthet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: RECEIVER INPUT -->
+        <div id="step2Container" class="step-container">
+          <div class="step-header">
+            <span class="step-prompt">Velg mottaksspiller</span>
+            <button type="button" id="btnBackToLocation" class="btn btn-outline btn-sm">← Endre posisjon</button>
+          </div>
+          <div id="receiversGrid" class="receivers-grid"></div>
+        </div>
+
+        <!-- STEP 3: GRADE INPUT -->
+        <div id="step3Container" class="step-container">
+          <div class="grade-step-card">
+            <div class="step-header">
+              <span class="step-prompt">Karakter (lagres automatisk)</span>
+              <button type="button" id="btnBackToReceiver" class="btn btn-outline btn-sm">← Endre spiller</button>
+            </div>
+
+            <div class="selected-player-summary">
+              <div class="selected-player-info">
+                <div class="selected-jersey-badge" id="selectedPlayerJersey">#</div>
+                <div class="selected-player-text">
+                  <span class="name" id="selectedPlayerName">Spiller</span>
+                  <span class="loc-info" id="selectedLocationPreview">Posisjon registrert</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grade-buttons-grid">
+              <button type="button" class="grade-btn grade-btn-3" data-grade="3">
+                <div class="grade-btn-left">
+                  <span class="grade-score-num">3</span>
+                  <div class="grade-label-group">
+                    <span class="grade-name-short">3 · Perfekt</span>
+                    <span class="grade-desc-short">Opplegg har alle angrepsmuligheter</span>
+                  </div>
+                </div>
+                <span style="font-size:1.1rem; color:#86efac;">✦</span>
+              </button>
+
+              <button type="button" class="grade-btn grade-btn-2" data-grade="2">
+                <div class="grade-btn-left">
+                  <span class="grade-score-num">2</span>
+                  <div class="grade-label-group">
+                    <span class="grade-name-short">2 · Bra</span>
+                    <span class="grade-desc-short">Godt opplegg, men midtangrep er vanskelig</span>
+                  </div>
+                </div>
+                <span style="font-size:1.1rem; color:#38bdf8;">◆</span>
+              </button>
+
+              <button type="button" class="grade-btn grade-btn-1" data-grade="1">
+                <div class="grade-btn-left">
+                  <span class="grade-score-num">1</span>
+                  <div class="grade-label-group">
+                    <span class="grade-name-short">1 · Ute av system</span>
+                    <span class="grade-desc-short">Angrepet tas helt ut av system</span>
+                  </div>
+                </div>
+                <span style="font-size:1.1rem; color:#fde047;">●</span>
+              </button>
+
+              <button type="button" class="grade-btn grade-btn-0" data-grade="0">
+                <div class="grade-btn-left">
+                  <span class="grade-score-num">0</span>
+                  <div class="grade-label-group">
+                    <span class="grade-name-short">0 · Bom / Ess</span>
+                    <span class="grade-desc-short">Ball tapt eller nødredning</span>
+                  </div>
+                </div>
+                <span style="font-size:1.1rem; color:#fca5a5;">▽</span>
+              </button>
+            </div>
+
+            <div class="guide-accordion">
+              <button type="button" id="btnToggleGuide" class="guide-toggle-btn">
+                <span>ℹ Definisjon av karakterer</span>
+                <span id="guideToggleIcon">+</span>
+              </button>
+              <div id="guideContent" class="guide-content">
+                <p><strong>0 — Bom / Ess:</strong> Ballen tapes direkte eller krever ren nødredning.</p>
+                <p><strong>1 — Ute av system:</strong> Mottaket tvinger laget til et høyt nødpass ut av system.</p>
+                <p><strong>2 — Bra:</strong> Opplegger kan sette et godt angrep, men midtangrep er lite sannsynlig.</p>
+                <p><strong>3 — Perfekt:</strong> Opplegger står i ideell posisjon og har alle angripere tilgjengelig.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-last-control-container">
+          <button type="button" id="btnEditLastReception" class="edit-last-btn" disabled>
+            <span>✏ Rediger forrige mottak</span>
+            <span class="edit-last-details" id="lastReceptionDetails">Ingen mottak ennå</span>
+          </button>
+        </div>
+
+        <div class="stats-section">
+          <div class="scope-bar">
+            <span class="scope-label">Vis statistikk for:</span>
+            <select id="selectScopeLive" class="scope-select">
+              <option value="all">Hele kampen (Alle sett)</option>
+              <option value="1">Sett 1</option>
+            </select>
+          </div>
+
+          <div class="team-stats-banner">
+            <div>
+              <div class="team-stats-label">Lagets snitt</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" id="teamRecCountDisplay">0 mottak</div>
+            </div>
+            <div class="team-stats-val">
+              <div class="team-avg-num" id="teamAvgDisplay">—</div>
+              <div id="teamLevelBadge" class="level-badge level-none">—</div>
+            </div>
+          </div>
+
+          <div class="leaderboard-card">
+            <div class="card-title">
+              <h3>Mottakere (Tabell)</h3>
+              <span style="font-size:0.72rem; color:var(--text-faint);">Min. 1 mottak</span>
+            </div>
+            <div id="leaderboardListLive" class="leaderboard-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h3>Sett-oversikt</h3>
+            </div>
+            <table class="set-breakdown-table">
+              <thead>
+                <tr>
+                  <th>Sett</th>
+                  <th>Mottak</th>
+                  <th>Snitt</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="setBreakdownTbodyLive"></tbody>
+            </table>
+          </div>
+
+          <div class="live-controls-grid">
+            <button type="button" id="btnSetDone" class="btn btn-secondary">Sett ferdig</button>
+            <button type="button" id="btnFinishMatch" class="btn btn-danger">Avslutt kamp</button>
+          </div>
+
+          <div style="margin-top:2px;">
+            <button type="button" id="btnExportCsvLive" class="btn btn-outline btn-block">
+              📥 Eksporter CSV (Full kamp)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPLETED MATCH SUMMARY VIEW -->
+      <section id="viewSummary" class="view-container" style="display:none;">
+        <div class="summary-header-card">
+          <div class="summary-badge">Kamp fullført</div>
+          <h2 class="summary-matchup" id="summaryMatchupTitle">Vårt lag vs Motstander</h2>
+          <div class="summary-meta-line" id="summaryMetaLine">Dato · Sett spilt</div>
+
+          <div class="summary-quick-stats">
+            <div class="quick-stat-box">
+              <span class="quick-stat-num" id="summaryTotalRecs">0</span>
+              <span class="quick-stat-lbl">Mottak</span>
+            </div>
+            <div class="quick-stat-box">
+              <span class="quick-stat-num" id="summaryMatchAvg">—</span>
+              <span class="quick-stat-lbl" id="summaryMatchLevel">—</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <button type="button" id="btnSummaryBackToHome" class="btn btn-primary btn-block">
+              ← Tilbake til oversikt
+            </button>
+          </div>
+        </div>
+
+        <div class="edit-last-control-container">
+          <button type="button" id="btnSummaryEditLast" class="edit-last-btn">
+            <span>✏ Rediger siste mottak</span>
+            <span class="edit-last-details" id="summaryLastRecDetails">Ingen</span>
+          </button>
+        </div>
+
+        <div class="scope-bar">
+          <span class="scope-label">Filter:</span>
+          <select id="selectScopeSummary" class="scope-select">
+            <option value="all">Hele kampen (Alle sett)</option>
+            <option value="1">Sett 1</option>
+          </select>
+        </div>
+
+        <div class="court-card">
+          <div class="card-title" style="width:100%; margin-bottom:4px;">
+            <h3>Serve-plasseringer (Tetthetskart)</h3>
+          </div>
+          <div class="court-aspect-box" style="cursor:default;" tabindex="-1">
+            <div class="net-bar"></div>
+            <div class="net-label">NETT</div>
+            <canvas id="summaryCourtCanvas" class="court-canvas-layer" width="350" height="350"></canvas>
+            <svg class="court-svg-layer" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="#22c55e" stroke-width="1" />
+              <line x1="0" y1="33.33" x2="100" y2="33.33" stroke="#86efac" stroke-width="0.9" stroke-dasharray="2, 1" />
+              <line x1="33.33" y1="0" x2="33.33" y2="100" stroke="#1b4d35" stroke-width="0.4" stroke-dasharray="1, 2" />
+              <line x1="66.66" y1="0" x2="66.66" y2="100" stroke="#1b4d35" stroke-width="0.4" stroke-dasharray="1, 2" />
+              <text x="16.66" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">4</text>
+              <text x="50" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">3</text>
+              <text x="83.33" y="18.5" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">2</text>
+              <text x="16.66" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">5</text>
+              <text x="50" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">6</text>
+              <text x="83.33" y="68" fill="#86efac" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0.75">1</text>
+            </svg>
+          </div>
+          <div class="heatmap-legend">
+            <span>Lav tetthet</span>
+            <div class="legend-bar"></div>
+            <span>Høy tetthet</span>
+          </div>
+        </div>
+
+        <div class="leaderboard-card">
+          <div class="card-title">
+            <h3>Mottakere (Tabell)</h3>
+            <span style="font-size:0.72rem; color:var(--text-faint);">Sortert etter snitt</span>
+          </div>
+          <div id="leaderboardListSummary" class="leaderboard-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Sett-oversikt</h3>
+          </div>
+          <table class="set-breakdown-table">
+            <thead>
+              <tr>
+                <th>Sett</th>
+                <th>Mottak</th>
+                <th>Snitt</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="setBreakdownTbodySummary"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:6px;">
+          <button type="button" id="btnExportCsvSummary" class="btn btn-outline btn-block">
+            📥 Eksporter CSV (Full kamp)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal Dialog -->
+    <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" style="display:none;">
+      <div class="modal-box">
+        <h4 id="confirmModalTitle" class="modal-title">Bekreft handling</h4>
+        <div id="confirmModalBody" class="modal-body">Er du sikker?</div>
+        <div class="modal-actions">
+          <button type="button" id="btnModalCancel" class="btn btn-secondary btn-sm">Avbryt</button>
+          <button type="button" id="btnModalConfirm" class="btn btn-danger btn-sm">Bekreft</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Reception Modal Dialog -->
+    <div id="editRecModal" class="modal-overlay" role="dialog" aria-modal="true" style="display:none;">
+      <div class="modal-box">
+        <h4 class="modal-title">Rediger forrige mottak</h4>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="editModalReceiverSelect" class="form-label">Mottaker</label>
+            <select id="editModalReceiverSelect" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Karakter</label>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;">
+              <button type="button" class="btn btn-secondary modal-grade-btn" data-modal-grade="0">0</button>
+              <button type="button" class="btn btn-secondary modal-grade-btn" data-modal-grade="1">1</button>
+              <button type="button" class="btn btn-secondary modal-grade-btn" data-modal-grade="2">2</button>
+              <button type="button" class="btn btn-secondary modal-grade-btn" data-modal-grade="3">3</button>
+            </div>
+            <div id="modalSelectedGradeLabel" style="font-size:0.8rem; color:var(--k-accent); margin-top:6px; font-weight:600;">Karakter: 3</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnModalEditCancel" class="btn btn-secondary btn-sm">Avbryt</button>
+          <button type="button" id="btnModalEditSave" class="btn btn-primary btn-sm" style="width:auto;">Lagre endringer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-msg" role="status" aria-live="polite">
+      <span id="toastIcon">✓</span>
+      <span id="toastText">Lagret</span>
+    </div>
+  </div>
+
+  <script src="/js/receive.js"></script>
+</body>
+</html>

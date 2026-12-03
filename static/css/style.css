@@ -341,24 +341,26 @@ img {
 /* Tool Subnavigation */
 .tool-subnav {
   display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-bottom: 1.75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto 2rem auto;
 }
 
 .tool-subnav__link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
   background-color: #ffffff;
   border: 2px solid var(--border-color);
-  color: var(--text-muted) !important;
-  font-weight: 600;
+  color: var(--text-main) !important;
+  font-weight: 700;
   text-decoration: none !important;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
   transition: all 0.15s ease;
 }
 
@@ -366,13 +368,73 @@ img {
   border-color: var(--kolberg-green);
   color: var(--kolberg-green-dark) !important;
   background-color: var(--kolberg-green-light);
+  transform: translateY(-1px);
 }
 
 .tool-subnav__link.is-active {
   background-color: var(--kolberg-green);
   border-color: var(--kolberg-green);
   color: #ffffff !important;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+}
+
+/* Home CTA Box */
+.home-cta-card {
+  background: linear-gradient(135deg, #048918 0%, #036812 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.home-cta-content h2 {
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.home-cta-content p {
+  color: #e8f5e9;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-cta-large {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--kolberg-green-dark) !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btn-cta-large:hover {
+  background-color: var(--kolberg-green-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .home-cta-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+  }
+  .btn-cta-large {
+    width: 100%;
+  }
 }
 
 .card-link:hover {

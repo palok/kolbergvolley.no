@@ -2,21 +2,13 @@
 
 {{ define "head" }}
 <style>
-{{ if eq .File.TranslationBaseName "mottak" }}
-  {{ partial "verktoy/mottak-style" . | safeCSS }}
-{{ else }}
-  {{ partial "verktoy/rotasjoner-style" . | safeCSS }}
-{{ end }}
+{{ partial "verktoy/rotasjoner-style" . | safeCSS }}
 </style>
 {{ end }}
 
 {{ define "main" }}
 <div class="content-container">
   {{ partial "verktoy-nav.html" . }}
-  {{ if eq .File.TranslationBaseName "mottak" }}
-    {{ partial "verktoy/mottak-body" . }}
-  {{ else }}
-    {{ partial "verktoy/rotasjoner-body" . }}
-  {{ end }}
+  {{ partial "verktoy/rotasjoner-body" . }}
 </div>
 {{ end }}

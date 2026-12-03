@@ -8,66 +8,14 @@
 
   // --- STORAGE KEYS ---
   const STORAGE_KEYS = {
-    TEAMS_INIT: 'kolberg_rc_teams_initialized_v1',
-    TEAMS: 'kolberg_rc_teams_v1',
-    MATCHES: 'kolberg_rc_matches_v1',
-    APP_STATE: 'kolberg_rc_app_state_v1'
+    TEAMS_INIT: 'kolberg_rc_teams_v2_init',
+    TEAMS: 'kolberg_rc_teams_v2',
+    MATCHES: 'kolberg_rc_matches_v2',
+    APP_STATE: 'kolberg_rc_app_state_v2'
   };
 
-  // --- DEFAULT TEAMS AND ROSTERS (Kolberg) ---
-  const DEFAULT_TEAMS = [
-    {
-      id: 'team_gu19_kolberg',
-      name: 'GU19 - Kolberg',
-      players: [
-        { id: 'p_gu_10', number: 10, name: 'Joachim Moum Arnesen' },
-        { id: 'p_gu_20', number: 20, name: 'Dimian Smirnof Hansen' },
-        { id: 'p_gu_11', number: 11, name: 'Marius Larsen' },
-        { id: 'p_gu_1', number: 1, name: 'Jesper Smistad Bergfald' },
-        { id: 'p_gu_8', number: 8, name: 'Hermann Kristiansen' },
-        { id: 'p_gu_7', number: 7, name: 'Alfred Eklund' },
-        { id: 'p_gu_4', number: 4, name: 'Telje Peat Araldsen' },
-        { id: 'p_gu_19', number: 19, name: 'Sander Eriksrud' },
-        { id: 'p_gu_3', number: 3, name: 'Vidje Peat Araldsen' }
-      ]
-    },
-    {
-      id: 'team_senior_kolberg',
-      name: 'Senior Herrer - Kolberg',
-      players: [
-        { id: 'p_sh_1', number: 1, name: 'Pål Oliver Kristiansen' },
-        { id: 'p_sh_2', number: 2, name: 'Christian Emmerich' },
-        { id: 'p_sh_3', number: 3, name: 'Gunnar Norås' },
-        { id: 'p_sh_4', number: 4, name: 'Gjermund Antonsen' },
-        { id: 'p_sh_5', number: 5, name: 'Nils Petter Krog' },
-        { id: 'p_sh_6', number: 6, name: 'Rune Langnes' }
-      ]
-    },
-    {
-      id: 'team_ju19_kolberg',
-      name: 'J19 - Kolberg',
-      players: [
-        { id: 'p_ju_1', number: 1, name: 'Spiller 1' },
-        { id: 'p_ju_2', number: 2, name: 'Spiller 2' },
-        { id: 'p_ju_3', number: 3, name: 'Spiller 3' },
-        { id: 'p_ju_4', number: 4, name: 'Spiller 4' },
-        { id: 'p_ju_5', number: 5, name: 'Spiller 5' },
-        { id: 'p_ju_6', number: 6, name: 'Spiller 6' }
-      ]
-    },
-    {
-      id: 'team_ju15_kolberg',
-      name: 'J15 - Kolberg',
-      players: [
-        { id: 'p_j15_1', number: 1, name: 'Spiller 1' },
-        { id: 'p_j15_2', number: 2, name: 'Spiller 2' },
-        { id: 'p_j15_3', number: 3, name: 'Spiller 3' },
-        { id: 'p_j15_4', number: 4, name: 'Spiller 4' },
-        { id: 'p_j15_5', number: 5, name: 'Spiller 5' },
-        { id: 'p_j15_6', number: 6, name: 'Spiller 6' }
-      ]
-    }
-  ];
+  // --- DEFAULT TEAMS AND ROSTERS (Tom som standard, trenere oppretter egne lag) ---
+  const DEFAULT_TEAMS = [];
 
   // --- APPLICATION STATE ---
   let appState = {
@@ -209,12 +157,22 @@
   function renderHomeView() {
     const teamSelect = document.getElementById('selectTeam');
     teamSelect.innerHTML = '';
-    teams.forEach(t => {
+
+    if (teams.length === 0) {
       const opt = document.createElement('option');
-      opt.value = t.id;
-      opt.textContent = `${t.name} (${t.players.length} spillere)`;
+      opt.value = '';
+      opt.textContent = 'Ingen lag opprettet ennå – opprett lag nedenfor';
+      opt.disabled = true;
+      opt.selected = true;
       teamSelect.appendChild(opt);
-    });
+    } else {
+      teams.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.name} (${t.players.length} spillere)`;
+        teamSelect.appendChild(opt);
+      });
+    }
 
     renderMatchesList();
   }
@@ -281,6 +239,12 @@
 
     valMsg.style.display = 'none';
 
+    if (!selectedTeamId) {
+      valMsg.textContent = 'Du må først opprette et lag med spillere under «Konfigurer lag & spillere».';
+      valMsg.style.display = 'block';
+      return;
+    }
+
     if (!opponentName) {
       valMsg.textContent = 'Vennligst oppgi navn på motstanderen.';
       valMsg.style.display = 'block';
@@ -338,17 +302,21 @@
       appState.activeTeamIdForConfig = teams[0].id;
     }
 
-    teams.forEach(team => {
-      const tab = document.createElement('button');
-      tab.type = 'button';
-      tab.className = `team-tab ${team.id === appState.activeTeamIdForConfig ? 'active' : ''}`;
-      tab.textContent = team.name;
-      tab.addEventListener('click', () => {
-        appState.activeTeamIdForConfig = team.id;
-        renderTeamsView();
+    if (teams.length === 0) {
+      tabsContainer.innerHTML = '<div style="color:#94a3b8; font-size:0.85rem; padding:6px 0;">Ingen lag opprettet ennå. Bruk skjemaet nedenfor for å opprette ditt første lag.</div>';
+    } else {
+      teams.forEach(team => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = `team-tab ${team.id === appState.activeTeamIdForConfig ? 'active' : ''}`;
+        tab.textContent = team.name;
+        tab.addEventListener('click', () => {
+          appState.activeTeamIdForConfig = team.id;
+          renderTeamsView();
+        });
+        tabsContainer.appendChild(tab);
       });
-      tabsContainer.appendChild(tab);
-    });
+    }
 
     const activeTeam = teams.find(t => t.id === appState.activeTeamIdForConfig);
     const editorCard = document.getElementById('teamEditorCard');

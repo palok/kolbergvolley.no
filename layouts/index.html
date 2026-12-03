@@ -3,15 +3,20 @@
   <div class="hero-banner__content">
     <h1 class="hero-banner__title">{{ site.Title }}</h1>
     <p class="hero-banner__subtitle">{{ .Title }}</p>
-    <div class="hero-banner__actions">
-      <a href="/informasjon/hvordan-bli-medlem/" class="btn-hero">🏐 Bli med på prøvetrening!</a>
-    </div>
   </div>
 </div>
 
 <div class="content-container home-container">
   <div class="home-intro">
     {{ .Content }}
+  </div>
+
+  <div class="home-cta-card">
+    <div class="home-cta-content">
+      <h2>Lyst til å prøve volleyball?</h2>
+      <p>Vi har lag for alle aldre og nivåer – fra 13 år til voksne seniorer. Nye utøvere er alltid velkomne!</p>
+    </div>
+    <a href="/informasjon/hvordan-bli-medlem/" class="btn-primary btn-cta-large">Bli med på prøvetrening →</a>
   </div>
 
   <section class="quick-links">
@@ -25,9 +30,9 @@
         <div class="card-link__title">⏰ Treningstider</div>
         <p>Ukeoversikt dag for dag i Kongstenhallen</p>
       </a>
-      <a href="/informasjon/hvordan-bli-medlem/" class="card-link card-link--highlight">
+      <a href="/informasjon/hvordan-bli-medlem/" class="card-link">
         <div class="card-link__title">📝 Bli medlem</div>
-        <p>Innmeldingsskjema, priser og prøvetrening</p>
+        <p>Innmeldingsskjema og priser</p>
       </a>
       <a href="/informasjon/kontakt/" class="card-link">
         <div class="card-link__title">📬 Kontakt oss</div>
@@ -46,8 +51,8 @@
         <p>Interaktivt verktøy for 4-2, 6-2 og 5-1 systemer</p>
       </a>
       <a href="/verktoy/mottak/" class="card-link card-link--tool">
-        <div class="card-link__title">📊 Servemottak-statistikk</div>
-        <p>Live courtside tracking av servemottak</p>
+        <div class="card-link__title">📊 Servemottak · Courtside</div>
+        <p>Live registrering og analyse av servemottak</p>
       </a>
     </div>
   </section>
