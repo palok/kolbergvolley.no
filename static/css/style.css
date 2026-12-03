@@ -378,65 +378,43 @@ img {
   box-shadow: var(--shadow-md);
 }
 
-/* Home CTA Box */
-.home-cta-card {
-  background: #f0fdf4;
-  border: 1.5px solid #86efac;
-  border-radius: 14px;
-  padding: 2.25rem 2.5rem;
-  margin: 3rem 0 3.5rem;
-  box-shadow: 0 4px 14px rgba(4, 137, 24, 0.08);
+/* Home CTA Section */
+.home-cta-section {
+  margin: 2.5rem 0 1rem;
 }
 
-.home-cta-card h2 {
-  font-size: 1.65rem;
-  color: #064e1e;
-  margin-bottom: 0.75rem;
-  font-weight: 800;
+.home-cta-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
 }
 
-.home-cta-card p {
-  color: #1e3a24;
-  font-size: 1.08rem;
+.home-cta-section p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 1.75rem;
-  max-width: 650px;
+  margin: 0;
 }
 
 .home-cta-btn-wrap {
   display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+  margin-bottom: 3.5rem;
 }
 
-.btn-cta-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--kolberg-green);
-  color: #ffffff !important;
-  text-decoration: none !important;
-  font-weight: 700;
-  font-size: 1.05rem;
+.home-cta-btn-wrap .btn-primary {
   padding: 0.9rem 2.2rem;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(4, 137, 24, 0.25);
-  transition: all 0.18s ease;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
 }
 
-.btn-cta-main:hover {
-  background-color: var(--kolberg-green-dark);
+.home-cta-btn-wrap .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(4, 137, 24, 0.35);
-}
-
-@media (max-width: 768px) {
-  .home-cta-card {
-    padding: 1.75rem 1.25rem;
-    margin: 2.5rem 0 3rem;
-  }
-  .btn-cta-main {
-    width: 100%;
-    justify-content: center;
-  }
+  box-shadow: var(--shadow-md);
 }
 
 .card-link:hover {
