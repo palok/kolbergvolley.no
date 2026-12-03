@@ -95,6 +95,30 @@ img {
   gap: 1.5rem;
 }
 
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-cta-nav {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--kolberg-green-dark) !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-cta-nav:hover {
+  background-color: var(--kolberg-green-light);
+  transform: translateY(-1px);
+}
+
 .site-nav__list {
   display: flex;
   list-style: none;
@@ -230,6 +254,32 @@ img {
   font-size: 1.35rem;
   opacity: 0.95;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+.hero-banner__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.btn-hero {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--kolberg-green-dark) !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+  background-color: var(--kolberg-green-light);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 600px) {
@@ -281,6 +331,48 @@ img {
   text-decoration: none;
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card-link--highlight {
+  border-color: var(--kolberg-green);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+/* Tool Subnavigation */
+.tool-subnav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.tool-subnav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+}
+
+.tool-subnav__link:hover {
+  border-color: var(--kolberg-green);
+  color: var(--kolberg-green-dark) !important;
+  background-color: var(--kolberg-green-light);
+}
+
+.tool-subnav__link.is-active {
+  background-color: var(--kolberg-green);
+  border-color: var(--kolberg-green);
+  color: #ffffff !important;
+  box-shadow: var(--shadow-sm);
 }
 
 .card-link:hover {

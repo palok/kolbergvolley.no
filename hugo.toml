@@ -36,5 +36,5 @@ enableEmoji = true
   [[menu.main]]
     identifier = "verktoy"
     name = "Verktøy"
-    url = "/verktoy/rotasjoner/"
+    url = "/verktoy/"
     weight = 50

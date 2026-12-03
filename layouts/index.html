@@ -1,8 +1,11 @@
 {{ define "main" }}
-<div class="hero-banner" style="background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('{{ .Params.featured_image | default "/images/kolberg-forside.jpg" }}');">
+<div class="hero-banner" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ .Params.featured_image | default "/images/kolberg-forside.jpg" }}');">
   <div class="hero-banner__content">
     <h1 class="hero-banner__title">{{ site.Title }}</h1>
     <p class="hero-banner__subtitle">{{ .Title }}</p>
+    <div class="hero-banner__actions">
+      <a href="/informasjon/hvordan-bli-medlem/" class="btn-hero">🏐 Bli med på prøvetrening!</a>
+    </div>
   </div>
 </div>
 
@@ -20,11 +23,11 @@
       </a>
       <a href="/informasjon/treningstider/" class="card-link">
         <div class="card-link__title">⏰ Treningstider</div>
-        <p>Oversikt over treningstider i Kongstenhallen</p>
+        <p>Ukeoversikt dag for dag i Kongstenhallen</p>
       </a>
-      <a href="/informasjon/hvordan-bli-medlem/" class="card-link">
+      <a href="/informasjon/hvordan-bli-medlem/" class="card-link card-link--highlight">
         <div class="card-link__title">📝 Bli medlem</div>
-        <p>Innmeldingsskjema og priser</p>
+        <p>Innmeldingsskjema, priser og prøvetrening</p>
       </a>
       <a href="/informasjon/kontakt/" class="card-link">
         <div class="card-link__title">📬 Kontakt oss</div>
@@ -34,9 +37,17 @@
         <div class="card-link__title">📍 Hjemmebane</div>
         <p>Finn fram til Kongstenhallen</p>
       </a>
+      <a href="https://kamper.volleyball.no/" target="_blank" rel="noopener noreferrer" class="card-link">
+        <div class="card-link__title">🏆 Kamper &amp; Tabeller</div>
+        <p>Terminlister og resultater hos Volleyball.no</p>
+      </a>
       <a href="/verktoy/rotasjoner/" class="card-link card-link--tool">
         <div class="card-link__title">📐 Rotasjonsplanlegger</div>
         <p>Interaktivt verktøy for 4-2, 6-2 og 5-1 systemer</p>
+      </a>
+      <a href="/verktoy/mottak/" class="card-link card-link--tool">
+        <div class="card-link__title">📊 Servemottak-statistikk</div>
+        <p>Live courtside tracking av servemottak</p>
       </a>
     </div>
   </section>

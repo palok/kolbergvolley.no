@@ -5,6 +5,8 @@ draft = false
 
 For 2026/2027 sesongen har Kolberg følgende lag
 
+> 📱 **Følg kampene live og se oppdaterte tabeller:** Last ned [MinVolley](https://volleyball.no/min-volley/)-appen eller sjekk terminlistene direkte på [Volleyball.no seriespill](https://kamper.volleyball.no/).
+
 ## Senior Herrer - 4. divisjon
 
 Seniorlaget spiller i 4. divisjon. Laget består av en blanding av seniorer (født før 2006) og U19-juniorer.
