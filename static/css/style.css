@@ -380,60 +380,62 @@ img {
 
 /* Home CTA Box */
 .home-cta-card {
-  background: linear-gradient(135deg, #048918 0%, #036812 100%);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 2.25rem 2rem;
-  margin-bottom: 2.5rem;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 14px;
+  padding: 2.25rem 2.5rem;
+  margin: 3rem 0 3.5rem;
+  box-shadow: 0 4px 14px rgba(4, 137, 24, 0.08);
+}
+
+.home-cta-card h2 {
+  font-size: 1.65rem;
+  color: #064e1e;
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+}
+
+.home-cta-card p {
+  color: #1e3a24;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+  max-width: 650px;
+}
+
+.home-cta-btn-wrap {
   display: flex;
+}
+
+.btn-cta-main {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  box-shadow: var(--shadow-md);
-}
-
-.home-cta-content h2 {
-  font-size: 1.6rem;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-}
-
-.home-cta-content p {
-  color: #e8f5e9;
-  font-size: 1.05rem;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.btn-cta-large {
-  display: inline-block;
-  background-color: #ffffff;
-  color: var(--kolberg-green-dark) !important;
+  gap: 8px;
+  background-color: var(--kolberg-green);
+  color: #ffffff !important;
   text-decoration: none !important;
   font-weight: 700;
   font-size: 1.05rem;
-  padding: 0.85rem 1.75rem;
+  padding: 0.9rem 2.2rem;
   border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  transition: all 0.15s ease;
-  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(4, 137, 24, 0.25);
+  transition: all 0.18s ease;
 }
 
-.btn-cta-large:hover {
-  background-color: var(--kolberg-green-light);
+.btn-cta-main:hover {
+  background-color: var(--kolberg-green-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 16px rgba(4, 137, 24, 0.35);
 }
 
 @media (max-width: 768px) {
   .home-cta-card {
-    flex-direction: column;
-    text-align: center;
     padding: 1.75rem 1.25rem;
+    margin: 2.5rem 0 3rem;
   }
-  .btn-cta-large {
+  .btn-cta-main {
     width: 100%;
+    justify-content: center;
   }
 }
 
