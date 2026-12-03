@@ -25,7 +25,7 @@
   <label for="swapLibero"><input type="checkbox" id="swapLibero"> <span id="swapLibTxt">Swap libero for MB</span></label>
 </div>
 <div class="court-wrapper">
-  <svg id="court" viewBox="0 0 620 700" width="620" height="700"></svg>
+  <svg id="court" viewBox="0 0 650 700" width="650" height="700"></svg>
 </div>
 <div class="info-bar" id="infoBar"></div>
 <div class="legend" id="legend"></div>
@@ -56,7 +56,7 @@ const POS = {
   6: {x: LEFT + CW * 0.5,  y: BACK_Y},
   1: {x: LEFT + CW * 0.83, y: BACK_Y}
 };
-const LIB_OUTSIDE = {x: RIGHT + 60, y: BACK_Y};
+const LIB_OUTSIDE = {x: RIGHT + 78, y: BACK_Y};
 const COLORS = {S:'#e94560',MB:'#2980b9',OH:'#27ae60',RH:'#f39c12',L:'#8e44ad'};
 const NAMES = {S:'Setter',MB:'Middle Blocker',OH:'Outside Hitter',RH:'Right Side Hitter',L:'Libero'};
 const I18N = {
@@ -287,28 +287,32 @@ function buildCourt() {
   Object.entries({x1:LEFT,y1:atkY,x2:RIGHT,y2:atkY,stroke:'#FFFEFA','stroke-width':2.5}).forEach(([k,v])=>atk.setAttribute(k,v));
   svg.appendChild(atk);
 
-  // Libero bench zone (right side, outside court)
+  // Libero bench zone (right side, outside court and outside blue free zone)
   const benchG = document.createElementNS(NS,'g');
   benchG.id = 'benchZone';
 
+  const benchX = RIGHT + 50;
+  const benchW = 56;
+  const benchCenterX = benchX + benchW / 2;
+
   const benchBg = document.createElementNS(NS,'rect');
-  Object.entries({x:RIGHT+15,y:BACK_Y-45,width:55,height:90,rx:8,fill:'rgba(142,68,173,0.08)',stroke:'rgba(142,68,173,0.25)','stroke-width':1,'stroke-dasharray':'5 3'}).forEach(([k,v])=>benchBg.setAttribute(k,v));
+  Object.entries({x:benchX,y:BACK_Y-45,width:benchW,height:90,rx:8,fill:'rgba(142,68,173,0.1)',stroke:'rgba(142,68,173,0.35)','stroke-width':1.5,'stroke-dasharray':'5 3'}).forEach(([k,v])=>benchBg.setAttribute(k,v));
   benchG.appendChild(benchBg);
 
   const benchLbl = document.createElementNS(NS,'text');
   benchLbl.id='benchLbl';
-  Object.entries({x:RIGHT+42,y:BACK_Y-52,'text-anchor':'middle',fill:'rgba(142,68,173,0.5)','font-size':'8','font-weight':'bold'}).forEach(([k,v])=>benchLbl.setAttribute(k,v));
+  Object.entries({x:benchCenterX,y:BACK_Y-52,'text-anchor':'middle',fill:'rgba(142,68,173,0.85)','font-size':'9','font-weight':'bold'}).forEach(([k,v])=>benchLbl.setAttribute(k,v));
   benchLbl.textContent='Bench';
   benchG.appendChild(benchLbl);
 
   const benchArrow = document.createElementNS(NS,'text');
-  Object.entries({x:RIGHT+42,y:BACK_Y+58,'text-anchor':'middle',fill:'rgba(142,68,173,0.4)','font-size':'16'}).forEach(([k,v])=>benchArrow.setAttribute(k,v));
-  benchArrow.textContent='→';
+  Object.entries({x:benchCenterX,y:BACK_Y+58,'text-anchor':'middle',fill:'rgba(142,68,173,0.7)','font-size':'18'}).forEach(([k,v])=>benchArrow.setAttribute(k,v));
+  benchArrow.textContent='←';
   benchG.appendChild(benchArrow);
 
   const benchArrowLbl = document.createElementNS(NS,'text');
   benchArrowLbl.id='subInLbl';
-  Object.entries({x:RIGHT+42,y:BACK_Y+72,'text-anchor':'middle',fill:'rgba(142,68,173,0.4)','font-size':'7'}).forEach(([k,v])=>benchArrowLbl.setAttribute(k,v));
+  Object.entries({x:benchCenterX,y:BACK_Y+72,'text-anchor':'middle',fill:'rgba(142,68,173,0.7)','font-size':'8','font-weight':'600'}).forEach(([k,v])=>benchArrowLbl.setAttribute(k,v));
   benchArrowLbl.textContent='sub in';
   benchG.appendChild(benchArrowLbl);
 
